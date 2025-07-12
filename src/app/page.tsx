@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Star, Wand2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 const AvatarImage = ({ src, alt, hint }: { src: string; alt: string, hint: string }) => (
   <Image
@@ -46,11 +46,43 @@ const ServiceCard = ({
   </Link>
 );
 
-const galleryPreviews = [
-    { src: 'https://placehold.co/400x500.png', alt: 'Abstract nail art', hint: 'abstract nails' },
-    { src: 'https://placehold.co/400x500.png', alt: 'Minimalist nail design', hint: 'minimalist nails' },
-    { src: 'https://placehold.co/400x500.png', alt: 'Vibrant nail colors', hint: 'vibrant nails' },
-    { src: 'https://placehold.co/400x500.png', alt: 'Elegant nail patterns', hint: 'elegant nails' },
+const galleryItems = [
+  {
+    title: 'Basic Nail Art',
+    description: 'Featuring clean and simple designs.',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'pink sprinkle nails',
+  },
+  {
+    title: 'Sticker Nail Art',
+    description: 'Offering quick and fun designs for your nail.',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'sticker nail art',
+  },
+  {
+    title: 'Rainbow Nail Art',
+    description: 'Brighten your day with colorful nail art.',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'rainbow pastel nails',
+  },
+  {
+    title: 'Galaxy Nail Art',
+    description: 'Shine bright with galaxy themed nail art.',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'galaxy nails',
+  },
+  {
+    title: 'Gradation Nail Art',
+    description: 'Color transitions blend beautifully.',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'ombre nails',
+  },
+  {
+    title: 'Hearth Nail Art',
+    description: 'Make your nails romantic and lovely.',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'heart glitter nails',
+  },
 ];
 
 const testimonials = [
@@ -208,29 +240,35 @@ export default function Home() {
             <div className="mb-8 md:mb-0">
               <p className="text-sm font-medium text-gray-500 mb-2">/Gallery</p>
               <h2 className="text-4xl md:text-5xl font-bold text-gray-800">
-                Art at Your Fingertips
+                Step Into Nail Art Magic
+                <br />
+                <span className="text-gray-500">Explore Our Creations</span>
               </h2>
             </div>
             <div className="md:text-right max-w-md">
               <p className="text-muted-foreground mb-6">
-                A glimpse into our world of creativity.
+                Discover art that brings confidence and color to your fingertips.
               </p>
               <Button asChild variant="outline" className="rounded-full shadow-sm">
                 <Link href="/gallery">View full gallery</Link>
               </Button>
             </div>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {galleryPreviews.map((img, index) => (
-              <div key={index} className="overflow-hidden rounded-2xl aspect-[4/5] group">
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  width={400}
-                  height={500}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  data-ai-hint={img.hint}
-                />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {galleryItems.map((item, index) => (
+              <div key={index}>
+                <div className="overflow-hidden rounded-2xl group mb-4">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    width={400}
+                    height={400}
+                    className="w-full h-full object-cover aspect-square transition-transform duration-300 group-hover:scale-105"
+                    data-ai-hint={item.hint}
+                  />
+                </div>
+                <h3 className="font-headline text-xl font-bold">{item.title}</h3>
+                <p className="text-muted-foreground">{item.description}</p>
               </div>
             ))}
           </div>
