@@ -148,7 +148,7 @@ export default function Home() {
 
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl">
             <Image
-              src="https://placehold.co/1200x675.png"
+              src="https://www.pexels.com/photo/elegant-woman-s-hands-adorned-with-gold-jewelry-30634970/"
               alt="Nail art in progress"
               layout="fill"
               objectFit="cover"
