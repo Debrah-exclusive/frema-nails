@@ -2,8 +2,9 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Star, Wand2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Card, CardContent } from '@/components/ui/card';
 
 const AvatarImage = ({ src, alt, hint }: { src: string; alt: string, hint: string }) => (
   <Image
@@ -44,6 +45,35 @@ const ServiceCard = ({
     </h3>
   </Link>
 );
+
+const galleryPreviews = [
+    { src: 'https://placehold.co/400x500.png', alt: 'Abstract nail art', hint: 'abstract nails' },
+    { src: 'https://placehold.co/400x500.png', alt: 'Minimalist nail design', hint: 'minimalist nails' },
+    { src: 'https://placehold.co/400x500.png', alt: 'Vibrant nail colors', hint: 'vibrant nails' },
+    { src: 'https://placehold.co/400x500.png', alt: 'Elegant nail patterns', hint: 'elegant nails' },
+];
+
+const testimonials = [
+  {
+    name: 'Jessica M.',
+    quote: "Absolutely in love with my nails! The attention to detail is unmatched. I showed them a picture and they recreated it perfectly. This is my new go-to spot!",
+    image: 'https://placehold.co/100x100.png',
+    hint: 'woman portrait',
+  },
+  {
+    name: 'Sarah L.',
+    quote: "The best nail salon experience I've ever had. The artists are so talented and friendly, and the atmosphere is so relaxing. I always leave feeling pampered and beautiful.",
+    image: 'https://placehold.co/100x100.png',
+    hint: 'smiling woman',
+  },
+  {
+    name: 'Emily R.',
+    quote: "I'm constantly getting compliments on my nails thanks to CathArt Studio. Their custom designs are always stunning and last for weeks. Highly recommend!",
+    image: 'https://placehold.co/100x100.png',
+    hint: 'woman face',
+  },
+];
+
 
 export default function Home() {
   return (
@@ -169,6 +199,102 @@ export default function Home() {
               />
             </div>
           </div>
+        </div>
+      </div>
+
+      <div className="w-full bg-[#F8F9FA] py-24">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+            <div className="mb-8 md:mb-0">
+              <p className="text-sm font-medium text-gray-500 mb-2">/Gallery</p>
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-800">
+                Art at Your Fingertips
+              </h2>
+            </div>
+            <div className="md:text-right max-w-md">
+              <p className="text-muted-foreground mb-6">
+                A glimpse into our world of creativity.
+              </p>
+              <Button asChild variant="outline" className="rounded-full shadow-sm">
+                <Link href="/gallery">View full gallery</Link>
+              </Button>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {galleryPreviews.map((img, index) => (
+              <div key={index} className="overflow-hidden rounded-2xl aspect-[4/5] group">
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  width={400}
+                  height={500}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  data-ai-hint={img.hint}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="w-full bg-white py-24">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-8 relative">
+          <div className="absolute inset-0 -m-8">
+             <Image src="https://placehold.co/1200x800.png" alt="background texture" layout="fill" objectFit="cover" className="opacity-5" data-ai-hint="soft texture" />
+          </div>
+          <div className="text-center mb-12 relative">
+            <p className="text-sm font-medium text-gray-500 mb-2">/Testimonials</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-800">
+              What Our Clients Say
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            {testimonials.map((testimonial, index) => (
+              <Card key={index} className="bg-white/50 backdrop-blur-lg border border-white/30 shadow-xl rounded-2xl overflow-hidden">
+                <CardContent className="p-8 text-center flex flex-col items-center">
+                  <Image
+                    src={testimonial.image}
+                    alt={testimonial.name}
+                    width={80}
+                    height={80}
+                    className="rounded-full mb-4 border-4 border-white shadow-md"
+                    data-ai-hint={testimonial.hint}
+                  />
+                  <p className="text-muted-foreground text-balance mb-4">"{testimonial.quote}"</p>
+                  <div className="flex items-center gap-0.5 text-yellow-400 mb-2">
+                    {[...Array(5)].map((_, i) => <Star key={i} className="h-5 w-5 fill-current" />)}
+                  </div>
+                  <h3 className="font-bold text-lg text-gray-800">{testimonial.name}</h3>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="w-full bg-[#F8F9FA] py-24">
+        <div className="container mx-auto max-w-5xl px-4 sm:px-8">
+          <Card className="bg-gradient-to-br from-primary/80 to-primary text-primary-foreground rounded-3xl shadow-2xl">
+            <div className="grid md:grid-cols-2 items-center">
+              <div className="p-8 md:p-12">
+                <div className="inline-block bg-white/20 p-3 rounded-full mb-4">
+                  <Wand2 className="h-8 w-8 text-white" />
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Meet Your AI Stylist</h2>
+                <p className="text-white/80 mb-6 text-balance">
+                  Can't decide on a design? Describe your vibe, and our AI will dream up the perfect nail art for you.
+                </p>
+                <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 rounded-full shadow-lg">
+                  <Link href="/ai-stylist">
+                    Try it now <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+              <div className="relative h-64 md:h-full hidden md:block">
+                 <Image src="https://placehold.co/500x500.png" alt="AI Stylist Illustration" layout="fill" objectFit="cover" className="rounded-r-3xl" data-ai-hint="abstract art" />
+              </div>
+            </div>
+          </Card>
         </div>
       </div>
     </div>
