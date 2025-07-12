@@ -109,12 +109,12 @@ const testimonials = [
 
 export default function Home() {
   return (
-    <div className="bg-[#F8F9FA] flex flex-col items-center">
-      <div className="w-full bg-[#F8F9FA]">
+    <div className="bg-background flex flex-col items-center">
+      <div className="w-full bg-background">
         <div className="container mx-auto max-w-7xl px-4 sm:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-8">
             <div className="space-y-6">
-              <h1 className="text-5xl md:text-6xl font-bold text-gray-800 leading-tight tracking-tight">
+              <h1 className="text-5xl md:text-7xl font-headline font-bold text-foreground leading-tight tracking-tight">
                 Nail Your Style,
                 <br />
                 Bold Designs,
@@ -123,13 +123,13 @@ export default function Home() {
               </h1>
             </div>
             <div className="space-y-6">
-              <p className="text-lg text-gray-600 text-balance">
+              <p className="text-lg text-muted-foreground text-balance">
                 From intricate designs to minimalist elegance, our expert nail
                 artists transform your ideas into beautiful, one-of-a-kind
                 creations.
               </p>
               <div className="flex gap-4">
-                <Button asChild size="lg" className="rounded-full shadow-lg bg-[#EBF3FF] text-[#4D86FF] hover:bg-blue-100">
+                <Button asChild size="lg" className="rounded-full shadow-lg">
                   <Link href="/book">
                     Book now <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
@@ -138,7 +138,7 @@ export default function Home() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="rounded-full shadow-sm bg-white"
+                  className="rounded-full shadow-sm bg-background"
                 >
                   <Link href="/services">See more</Link>
                 </Button>
@@ -156,7 +156,7 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             <div className="absolute bottom-8 left-8 text-white">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-headline font-bold mb-4">
                 We Are Here
                 <br />
                 For Your Nails.
@@ -180,15 +180,15 @@ export default function Home() {
         </div>
       </div>
       
-      <div className="w-full bg-white py-24">
+      <div className="w-full bg-secondary/50 py-24">
         <div className="container mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
             <div className="mb-8 md:mb-0">
-              <p className="text-sm font-medium text-gray-500 mb-2">/Services</p>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-800">
+              <p className="text-sm font-medium text-muted-foreground mb-2">/Services</p>
+              <h2 className="text-4xl md:text-5xl font-headline font-bold text-foreground">
                 Elevate Your Nail Game
                 <br />
-                with <span className="text-gray-500">Our Expert Services</span>
+                with <span className="text-primary/80">Our Expert Services</span>
               </h2>
             </div>
             <div className="md:text-right max-w-md">
@@ -234,15 +234,15 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="w-full bg-[#F8F9FA] py-24">
+      <div className="w-full bg-background py-24">
         <div className="container mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
             <div className="mb-8 md:mb-0">
-              <p className="text-sm font-medium text-gray-500 mb-2">/Gallery</p>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-800">
+              <p className="text-sm font-medium text-muted-foreground mb-2">/Gallery</p>
+              <h2 className="text-4xl md:text-5xl font-headline font-bold text-foreground">
                 Step Into Nail Art Magic
                 <br />
-                <span className="text-gray-500">Explore Our Creations</span>
+                <span className="text-primary/80">Explore Our Creations</span>
               </h2>
             </div>
             <div className="md:text-right max-w-md">
@@ -275,20 +275,20 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="w-full bg-white py-24">
+      <div className="w-full bg-secondary/50 py-24">
         <div className="container mx-auto max-w-7xl px-4 sm:px-8 relative">
           <div className="absolute inset-0 -m-8">
              <Image src="https://placehold.co/1200x800.png" alt="background texture" layout="fill" objectFit="cover" className="opacity-5" data-ai-hint="soft texture" />
           </div>
           <div className="text-center mb-12 relative">
-            <p className="text-sm font-medium text-gray-500 mb-2">/Testimonials</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-800">
+            <p className="text-sm font-medium text-muted-foreground mb-2">/Testimonials</p>
+            <h2 className="text-4xl md:text-5xl font-headline font-bold text-foreground">
               What Our Clients Say
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="bg-white/50 backdrop-blur-lg border border-white/30 shadow-xl rounded-2xl overflow-hidden">
+              <Card key={index} className="bg-background/50 backdrop-blur-lg border border-white/30 shadow-xl rounded-2xl overflow-hidden">
                 <CardContent className="p-8 text-center flex flex-col items-center">
                   <Image
                     src={testimonial.image}
@@ -302,7 +302,7 @@ export default function Home() {
                   <div className="flex items-center gap-0.5 text-yellow-400 mb-2">
                     {[...Array(5)].map((_, i) => <Star key={i} className="h-5 w-5 fill-current" />)}
                   </div>
-                  <h3 className="font-bold text-lg text-gray-800">{testimonial.name}</h3>
+                  <h3 className="font-bold font-body text-lg text-foreground">{testimonial.name}</h3>
                 </CardContent>
               </Card>
             ))}
@@ -310,7 +310,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="w-full bg-[#F8F9FA] py-24">
+      <div className="w-full bg-background py-24">
         <div className="container mx-auto max-w-5xl px-4 sm:px-8">
           <Card className="bg-gradient-to-br from-primary/80 to-primary text-primary-foreground rounded-3xl shadow-2xl">
             <div className="grid md:grid-cols-2 items-center">

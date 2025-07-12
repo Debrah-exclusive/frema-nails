@@ -3,12 +3,12 @@ import { Twitter, Instagram, Facebook } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#F8F9FA] border-t">
+    <footer className="bg-secondary/50 border-t">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <span className="text-2xl font-bold font-headline text-gray-900">
+              <span className="text-2xl font-bold font-headline text-foreground">
                 CathArt
               </span>
             </Link>

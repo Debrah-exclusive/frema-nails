@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        headline: ['Poppins', 'sans-serif'],
-        body: ['Lato', 'sans-serif'],
+        headline: ['"Playfair Display"', 'serif'],
+        body: ['Montserrat', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
