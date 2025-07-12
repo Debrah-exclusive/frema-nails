@@ -1,16 +1,15 @@
 import Link from 'next/link';
-import { Sparkles, Twitter, Instagram, Facebook } from 'lucide-react';
+import { Twitter, Instagram, Facebook } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t">
+    <footer className="bg-[#F8F9FA] border-t">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <Sparkles className="h-8 w-8 text-primary" />
               <span className="text-2xl font-bold font-headline text-gray-900">
-                CathArt Studio
+                CathArt
               </span>
             </Link>
             <p className="text-muted-foreground">
@@ -51,7 +50,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-12 pt-8 border-t text-center text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} CathArt Studio. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} CathArt. All rights reserved.</p>
         </div>
       </div>
     </footer>

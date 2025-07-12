@@ -5,15 +5,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Search, User, Sparkles } from 'lucide-react';
+import { Menu, Search, ShoppingBag, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '/gallery', label: 'Gallery' },
-  { href: '/ai-stylist', label: 'AI Stylist' },
   { href: '/about', label: 'About Us' },
+  { href: '/gallery', label: 'Gallery' },
 ];
 
 const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
@@ -24,10 +23,8 @@ const NavLink = ({ href, children }: { href: string; children: React.ReactNode }
     <Link
       href={href}
       className={cn(
-        "text-lg font-medium transition-colors hover:text-primary relative",
-        isActive ? 'text-primary' : 'text-gray-600',
-        "after:content-[''] after:absolute after:left-0 after:bottom-[-4px] after:w-full after:h-[2px] after:bg-primary after:transform after:scale-x-0 after:transition-transform after:duration-300",
-        isActive && "after:scale-x-100"
+        "text-base font-medium transition-colors hover:text-primary",
+        isActive ? 'text-primary' : 'text-gray-600'
       )}
     >
       {children}
@@ -39,12 +36,11 @@ export default function Header() {
   const [isMenuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-20 items-center justify-between px-4">
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-[#F8F9FA]/95 backdrop-blur supports-[backdrop-filter]:bg-[#F8F9FA]/60">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4 max-w-7xl">
         <Link href="/" className="flex items-center gap-2">
-          <Sparkles className="h-8 w-8 text-primary" />
           <span className="text-2xl font-bold font-headline text-gray-900">
-            CathArt Studio
+            CathArt
           </span>
         </Link>
 
@@ -56,15 +52,15 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden md:flex items-center gap-2">
           <Button variant="ghost" size="icon" className="rounded-full">
             <Search className="h-5 w-5" />
           </Button>
           <Button variant="ghost" size="icon" className="rounded-full">
-            <User className="h-5 w-5" />
+            <ShoppingBag className="h-5 w-5" />
           </Button>
-          <Button asChild className="rounded-full shadow-lg">
-            <Link href="/book">Book Now</Link>
+          <Button variant="ghost" size="icon" className="rounded-full">
+            <User className="h-5 w-5" />
           </Button>
         </div>
 
@@ -87,9 +83,6 @@ export default function Header() {
                     {link.label}
                   </Link>
                 ))}
-                <Button asChild className="mt-4">
-                  <Link href="/book" onClick={() => setMenuOpen(false)}>Book Now</Link>
-                </Button>
               </nav>
             </SheetContent>
           </Sheet>

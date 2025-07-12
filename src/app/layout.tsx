@@ -6,7 +6,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'CathArt Studio',
+  title: 'CathArt',
   description: 'Nail Your Style, Bold Designs Perfect Just for You!',
 };
 
