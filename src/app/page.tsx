@@ -110,7 +110,7 @@ const testimonials = [
 export default function Home() {
   return (
     <div className="bg-background flex flex-col items-center">
-      <div className="w-full bg-background">
+      <div className="w-full bg-background py-4 sm:py-8">
         <div className="container mx-auto max-w-7xl px-4 sm:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-8">
             <div className="space-y-6">
@@ -148,10 +148,11 @@ export default function Home() {
 
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl">
             <Image
-              src="https://www.pexels.com/photo/elegant-woman-s-hands-adorned-with-gold-jewelry-30634970/"
+              src="/pexels-rdne-7755653.jpg"
               alt="Nail art in progress"
-              layout="fill"
-              objectFit="cover"
+              fill
+              className="object-cover"
+              objectPosition="center" // Adjust this to move the image upwards
               data-ai-hint="manicure nails"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
@@ -162,19 +163,43 @@ export default function Home() {
                 For Your Nails.
               </h2>
               <div className="flex -space-x-2">
-                <AvatarImage src="https://placehold.co/40x40.png" alt="User 1" hint="woman face" />
-                <AvatarImage src="https://placehold.co/40x40.png" alt="User 2" hint="woman face" />
-                <AvatarImage src="https://placehold.co/40x40.png" alt="User 3" hint="woman face" />
-                <AvatarImage src="https://placehold.co/40x40.png" alt="User 4" hint="woman face" />
+                <Image
+                  src="/my-notion-face-transparent (1).png"
+                alt="User 1 memoji face"
+                  width={40}
+                  height={40}
+                  className="rounded-full border-2 border-white"
+                />
+                <Image
+                  src="/my-notion-face-portrait (1).png"
+                  alt="User 2 memoji"
+                  width={40}
+                  height={40}
+                  className="rounded-full border-2 border-white"
+                />
+                <Image
+                  src="/my-notion-face-portrait.png"
+                  alt="User 3 memoji"
+                  width={40}
+                  height={40}
+                  className="rounded-full border-2 border-white"
+                />
+                <Image
+                  src="/my-notion-face-transparent.png"
+                  alt="User 4 memoji"
+                  width={40}
+                  height={40}
+                  className="rounded-full border-2 border-white"
+                />
               </div>
             </div>
             <div className="absolute bottom-8 right-8 flex flex-wrap gap-2 justify-end max-w-xs">
-              <Badge variant="secondary" className="bg-white/30 text-white backdrop-blur-sm rounded-md text-sm">Nail spa</Badge>
-              <Badge variant="secondary" className="bg-white/30 text-white backdrop-blur-sm rounded-md text-sm">Nail care</Badge>
-              <Badge variant="secondary" className="bg-white/30 text-white backdrop-blur-sm rounded-md text-sm">Manicure</Badge>
-              <Badge variant="secondary" className="bg-white/30 text-white backdrop-blur-sm rounded-md text-sm">Nail Extensions</Badge>
-              <Badge variant="secondary" className="bg-white/30 text-white backdrop-blur-sm rounded-md text-sm">Pedicure</Badge>
-              <Badge variant="secondary" className="bg-white/30 text-white backdrop-blur-sm rounded-md text-sm">Nail Art</Badge>
+            <Badge variant="secondary" className="relative bg-white/15 text-white backdrop-blur-md rounded-md text-sm border border-white/20 shadow-md hover:-translate-y-0.5 transition-transform">Nail spa</Badge>
+            <Badge variant="secondary" className="relative bg-white/15 text-white backdrop-blur-md rounded-md text-sm border border-white/20 shadow-md hover:-translate-y-0.5 transition-transform">Nail care</Badge>
+            <Badge variant="secondary" className="relative bg-white/15 text-white backdrop-blur-md rounded-md text-sm border border-white/20 shadow-md hover:-translate-y-0.5 transition-transform">Manicure</Badge>
+            <Badge variant="secondary" className="relative bg-white/15 text-white backdrop-blur-md rounded-md text-sm border border-white/20 shadow-md hover:-translate-y-0.5 transition-transform">Nail Extensions</Badge>
+            <Badge variant="secondary" className="relative bg-white/15 text-white backdrop-blur-md rounded-md text-sm border border-white/20 shadow-md hover:-translate-y-0.5 transition-transform">Pedicure</Badge>
+            <Badge variant="secondary" className="relative bg-white/15 text-white backdrop-blur-md rounded-md text-sm border border-white/20 shadow-md hover:-translate-y-0.5 transition-transform">Nail Art</Badge>
             </div>
           </div>
         </div>
@@ -204,14 +229,14 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-[600px]">
             <ServiceCard 
               href="/services" 
-              imageSrc="https://placehold.co/400x600.png"
+              imageSrc="/pexels-cottonbro-3997379.jpg"
               imageHint="gel nails"
               title="Gel & Acrylic Extensions"
               className="md:col-span-1"
             />
             <ServiceCard 
               href="/services" 
-              imageSrc="https://placehold.co/400x600.png"
+              imageSrc="/pexels-esra-afsar-123882149-15001874.jpg"
               imageHint="colorful nails"
               title="Custom Nail Art"
               className="md:col-span-1"
@@ -219,13 +244,13 @@ export default function Home() {
             <div className="md:col-span-1 grid grid-rows-2 gap-6">
               <ServiceCard 
                 href="/services" 
-                imageSrc="https://placehold.co/400x300.png"
+                imageSrc="/pexels-ivan-samkov-7990099.jpg"
                 imageHint="manicure spa"
                 title="Nail Care & Spa Treatments"
               />
               <ServiceCard 
                 href="/services" 
-                imageSrc="https://placehold.co/400x300.png"
+                imageSrc="/pexels-iriser-916340.jpg"
                 imageHint="bridal nails"
                 title="Bridal & Event Nails"
               />
@@ -278,7 +303,7 @@ export default function Home() {
       <div className="w-full bg-secondary/50 py-24">
         <div className="container mx-auto max-w-7xl px-4 sm:px-8 relative">
           <div className="absolute inset-0 -m-8">
-             <Image src="https://placehold.co/1200x800.png" alt="background texture" layout="fill" objectFit="cover" className="opacity-5" data-ai-hint="soft texture" />
+             <Image src="https://placehold.co/1200x800.png" alt="background texture" fill objectFit="cover" className="opacity-5" data-ai-hint="soft texture" />
           </div>
           <div className="text-center mb-12 relative">
             <p className="text-sm font-medium text-muted-foreground mb-2">/Testimonials</p>
@@ -288,7 +313,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="bg-background/50 backdrop-blur-lg border border-white/30 shadow-xl rounded-2xl overflow-hidden">
+              <Card key={index} className="bg-background/50 backdrop-blur-lg border border-white/30 shadow-xl rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
                 <CardContent className="p-8 text-center flex flex-col items-center">
                   <Image
                     src={testimonial.image}
@@ -329,7 +354,7 @@ export default function Home() {
                 </Button>
               </div>
               <div className="relative h-64 md:h-full hidden md:block">
-                 <Image src="https://placehold.co/500x500.png" alt="AI Stylist Illustration" layout="fill" objectFit="cover" className="rounded-r-3xl" data-ai-hint="abstract art" />
+                 <Image src="https://placehold.co/500x500.png" alt="AI Stylist Illustration" fill objectFit="cover" className="rounded-r-3xl" data-ai-hint="abstract art" />
               </div>
             </div>
           </Card>

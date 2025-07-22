@@ -26,10 +26,7 @@ export default function RootLayout({
         />
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
       </head>
-      <body
-        className={cn(
-          'min-h-screen bg-background font-body antialiased flex flex-col'
-        )}
+      <body className={cn('min-h-screen bg-background font-body antialiased flex flex-col')} suppressHydrationWarning={true}
       >
         <Header />
         <main className="flex-grow">{children}</main>
