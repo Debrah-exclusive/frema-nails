@@ -110,8 +110,8 @@ const testimonials = [
 export default function Home() {
   return (
     <div className="bg-background flex flex-col items-center">
-      <div className="w-full bg-background py-4 sm:py-8">
-        <div className="container mx-auto max-w-7xl px-4 sm:px-8 py-16 sm:py-24">
+      <div className="w-full bg-background py-1 sm:py-2">
+        <div className="container mx-auto max-w-8xl px-4 sm:px-1 py-16 sm:py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-8">
             <div className="space-y-6">
               <h1 className="text-5xl md:text-7xl font-headline font-bold text-foreground leading-tight tracking-tight">
@@ -128,7 +128,7 @@ export default function Home() {
                 artists transform your ideas into beautiful, one-of-a-kind
                 creations.
               </p>
-              <div className="flex gap-4">
+              <div className="flex gap-1 centre">
                 <Button asChild size="lg" className="rounded-full shadow-lg">
                   <Link href="/book">
                     Book now <ArrowRight className="ml-2 h-4 w-4" />
@@ -354,7 +354,7 @@ export default function Home() {
                 </Button>
               </div>
               <div className="relative h-64 md:h-full hidden md:block">
-                 <Image src="https://placehold.co/500x500.png" alt="AI Stylist Illustration" fill objectFit="cover" className="rounded-r-3xl" data-ai-hint="abstract art" />
+                 <Image src="/Screenshot 2025-07-22 105129.png" alt="AI Stylist Illustration" fill objectFit="cover" className="rounded-r-3xl" data-ai-hint="abstract art" />
               </div>
             </div>
           </Card>
