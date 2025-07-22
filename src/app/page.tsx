@@ -89,19 +89,19 @@ const testimonials = [
   {
     name: 'Jessica M.',
     quote: "Absolutely in love with my nails! The attention to detail is unmatched. I showed them a picture and they recreated it perfectly. This is my new go-to spot!",
-    image: 'https://placehold.co/100x100.png',
+    image: '/168-1689599_male-user-filled-icon-user-icon-100-x.png',
     hint: 'woman portrait',
   },
   {
     name: 'Sarah L.',
     quote: "The best nail salon experience I've ever had. The artists are so talented and friendly, and the atmosphere is so relaxing. I always leave feeling pampered and beautiful.",
-    image: 'https://placehold.co/100x100.png',
+    image: '/168-1689599_male-user-filled-icon-user-icon-100-x.png',
     hint: 'smiling woman',
   },
   {
     name: 'Emily R.',
     quote: "I'm constantly getting compliments on my nails thanks to CathArt Studio. Their custom designs are always stunning and last for weeks. Highly recommend!",
-    image: 'https://placehold.co/100x100.png',
+    image: '/168-1689599_male-user-filled-icon-user-icon-100-x.png',
     hint: 'woman face',
   },
 ];
