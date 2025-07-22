@@ -94,7 +94,7 @@ const testimonials = [
   },
   {
     name: 'Sarah L.',
-    quote: "The best nail salon experience I've ever had. The artists are so talented and friendly, and the atmosphere is so relaxing. I always leave feeling pampered and beautiful.",
+    quote: "The best nail salon experience I've ever had. The artists areso talented and friendly, and the atmosphere is so relaxing. I always leave feeling pampered and beautiful.",
     image: '/168-1689599_male-user-filled-icon-user-icon-100-x.png',
     hint: 'smiling woman',
   },
@@ -128,7 +128,7 @@ export default function Home() {
                 artists transform your ideas into beautiful, one-of-a-kind
                 creations.
               </p>
-              <div className="flex gap-1 centre">
+              <div className="flex gap-4">
                 <Button asChild size="lg" className="rounded-full shadow-lg">
                   <Link href="/book">
                     Book now <ArrowRight className="ml-2 h-4 w-4" />
@@ -155,14 +155,14 @@ export default function Home() {
               objectPosition="center" // Adjust this to move the image upwards
               data-ai-hint="manicure nails"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
             <div className="absolute bottom-8 left-8 text-white">
-              <h2 className="text-4xl font-headline font-bold mb-4">
+              <h2 className="text-6xl font-headline font-bold mb-4">
                 We Are Here
                 <br />
                 For Your Nails.
               </h2>
-              <div className="flex -space-x-2">
+              <div className="flex -space-x-1">
                 <Image
                   src="/my-notion-face-transparent (1).png"
                 alt="User 1 memoji face"
@@ -193,7 +193,7 @@ export default function Home() {
                 />
               </div>
             </div>
-            <div className="absolute bottom-8 right-8 flex flex-wrap gap-2 justify-end max-w-xs">
+            <div className="absolute bottom-4 right-4 flex flex-wrap gap-2 justify-end md:max-w-none">
             <Badge variant="secondary" className="relative bg-white/15 text-white backdrop-blur-md rounded-md text-sm border border-white/20 shadow-md hover:-translate-y-0.5 transition-transform">Nail spa</Badge>
             <Badge variant="secondary" className="relative bg-white/15 text-white backdrop-blur-md rounded-md text-sm border border-white/20 shadow-md hover:-translate-y-0.5 transition-transform">Nail care</Badge>
             <Badge variant="secondary" className="relative bg-white/15 text-white backdrop-blur-md rounded-md text-sm border border-white/20 shadow-md hover:-translate-y-0.5 transition-transform">Manicure</Badge>
